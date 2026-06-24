@@ -1,0 +1,223 @@
+.landing-hero {
+  position: relative;
+  padding: 5rem 1.5rem 6rem;
+  background: linear-gradient(160deg, var(--color-bg) 0%, var(--color-surface) 100%);
+  overflow: hidden;
+}
+
+.landing-hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.landing-hero h1 {
+  font-size: 2.6rem;
+  line-height: 1.15;
+  color: var(--color-text);
+  margin-bottom: 1.25rem;
+}
+
+.landing-hero h1 span {
+  display: block;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.landing-hero p.lead {
+  font-size: 1.05rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.75rem;
+  max-width: 480px;
+}
+
+.landing-hero-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.hero-btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.8rem 1.6rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.hero-btn-secondary {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 0.8rem 1.6rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.hero-visual {
+  position: relative;
+  height: 340px;
+}
+
+.floating-card {
+  position: absolute;
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 0.9rem 1rem;
+  width: 200px;
+}
+
+.floating-card .title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.floating-card .bar-track {
+  height: 6px;
+  border-radius: 4px;
+  background: var(--color-border);
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.floating-card .bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--color-success);
+}
+
+.floating-card .avatars {
+  display: flex;
+}
+
+.floating-card .avatars img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--color-surface);
+  margin-left: -8px;
+}
+
+.floating-card .avatars img:first-child {
+  margin-left: 0;
+}
+
+/* --- Features --- */
+.landing-section {
+  padding: 4rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.landing-section h2 {
+  font-size: 1.9rem;
+  text-align: center;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.landing-section .section-sub {
+  text-align: center;
+  color: var(--color-text-secondary);
+  margin-bottom: 2.5rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.feature-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--color-primary);
+}
+
+.feature-card .icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.feature-card h4 {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+.feature-card p {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+/* --- About --- */
+.about-section {
+  background: var(--color-surface);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.about-grid .stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.about-grid .stat-label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .landing-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .hero-visual {
+    height: 260px;
+  }
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .landing-hero {
+    padding: 3rem 1.25rem 4rem;
+  }
+  .landing-hero h1 {
+    font-size: 2rem;
+  }
+  .landing-hero-actions {
+    flex-direction: column;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}

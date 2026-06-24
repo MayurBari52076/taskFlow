@@ -1,0 +1,148 @@
+.file-uploader {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  margin-bottom: 1rem;
+}
+
+.file-uploader:hover,
+.file-uploader.dragover {
+  border-color: var(--color-primary);
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.file-uploader input {
+  display: none;
+}
+
+.file-uploader .hint {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+.file-progress-bar {
+  height: 5px;
+  background: var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.file-progress-bar > div {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.2s ease;
+}
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.file-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+}
+
+.file-card .file-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  cursor: zoom-in;
+}
+
+.file-card .file-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.file-card .file-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-card .file-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-card .file-sub {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.file-card .file-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.file-card .file-actions a,
+.file-card .file-actions button {
+  font-size: 0.75rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.file-card .file-actions a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.file-card .file-actions button.delete {
+  color: var(--color-danger);
+}
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  cursor: zoom-out;
+}
+
+.image-lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .file-card {
+    flex-wrap: wrap;
+  }
+  .file-card .file-actions {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 0.3rem;
+  }
+}
