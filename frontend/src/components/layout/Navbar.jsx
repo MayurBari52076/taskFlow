@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { FiMenu, FiX } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { SITE } from '../../config/site.js';
 import '../../styles/navbar.css';
@@ -59,7 +60,7 @@ export default function Navbar() {
         )}
 
         <button className="navbar-hamburger" onClick={() => setMobileOpen((o) => !o)} aria-label="Menu">
-          ☰
+          {mobileOpen ? <FiX size={22} /> : <FiMenu size={22} />}
         </button>
       </div>
 

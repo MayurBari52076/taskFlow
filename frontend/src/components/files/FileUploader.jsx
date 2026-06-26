@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { FiPaperclip } from 'react-icons/fi';
 import { fileService } from '../../services/fileService.js';
 
 const ALLOWED_HINT = 'PDF, DOCX, PPT, XLSX, JS, PY, CPP, JAVA, HTML, CSS, ZIP, JPG, PNG, WEBP — up to 10MB';
@@ -55,7 +56,9 @@ export default function FileUploader({ taskId, onUploaded }) {
           </>
         ) : (
           <>
-            <p style={{ fontSize: '0.9rem', fontWeight: 500 }}>📎 Click or drag a file here to upload</p>
+            <p style={{ fontSize: '0.9rem', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+              <FiPaperclip /> Click or drag a file here to upload
+            </p>
             <p className="hint">{ALLOWED_HINT}</p>
           </>
         )}

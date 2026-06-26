@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { FiDownload } from 'react-icons/fi';
 import { taskService } from '../services/taskService.js';
 import TaskBoard from '../components/tasks/TaskBoard.jsx';
 import { exportTasksToCSV } from '../utils/exportCsv.js';
@@ -20,8 +21,8 @@ export default function Board() {
     <div className="board-page">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
         <h1>Board</h1>
-        <button className="btn-primary" onClick={() => exportTasksToCSV(tasks, 'taskflow-board.csv')}>
-          ⬇ Export CSV
+        <button className="btn-primary" onClick={() => exportTasksToCSV(tasks, 'taskflow-board.csv')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          <FiDownload size={15} /> Export CSV
         </button>
       </div>
       <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1.25rem', fontSize: '0.85rem' }}>

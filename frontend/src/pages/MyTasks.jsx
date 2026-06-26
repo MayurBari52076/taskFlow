@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { FiDownload } from 'react-icons/fi';
 import { taskService } from '../services/taskService.js';
 import TaskCard from '../components/tasks/TaskCard.jsx';
 import { exportTasksToCSV } from '../utils/exportCsv.js';
@@ -59,9 +60,12 @@ export default function MyTasks() {
               padding: '0.55rem 1rem',
               fontSize: '0.85rem',
               fontWeight: 600,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
             }}
           >
-            ⬇ Export CSV
+            <FiDownload size={15} /> Export CSV
           </button>
           <button className="btn-primary" onClick={() => setShowForm((s) => !s)}>
             {showForm ? 'Cancel' : '+ New Task'}

@@ -1,11 +1,21 @@
 import { useState } from 'react';
+import {
+  FaFilePdf, FaFileWord, FaFilePowerpoint, FaFileExcel,
+  FaFileCode, FaFileArchive, FaFile,
+} from 'react-icons/fa';
 
 const IMAGE_TYPES = ['jpg', 'jpeg', 'png', 'webp'];
 
 const TYPE_ICONS = {
-  pdf: '📕', docx: '📄', ppt: '📊', pptx: '📊', xlsx: '📈',
-  cpp: '💻', java: '💻', js: '💻', py: '💻', html: '💻', css: '💻',
-  zip: '🗜️',
+  pdf: FaFilePdf, docx: FaFileWord, ppt: FaFilePowerpoint, pptx: FaFilePowerpoint, xlsx: FaFileExcel,
+  cpp: FaFileCode, java: FaFileCode, js: FaFileCode, py: FaFileCode, html: FaFileCode, css: FaFileCode,
+  zip: FaFileArchive,
+};
+
+const TYPE_COLORS = {
+  pdf: '#ef4444', docx: '#2563eb', ppt: '#ea580c', pptx: '#ea580c', xlsx: '#16a34a',
+  cpp: '#6366f1', java: '#6366f1', js: '#6366f1', py: '#6366f1', html: '#6366f1', css: '#6366f1',
+  zip: '#a16207',
 };
 
 function formatSize(bytes) {
@@ -18,6 +28,7 @@ function formatSize(bytes) {
 export default function FileCard({ file, canDelete, onDelete }) {
   const [zoomed, setZoomed] = useState(false);
   const isImage = IMAGE_TYPES.includes(file.fileType);
+  const TypeIcon = TYPE_ICONS[file.fileType] || FaFile;
 
   return (
     <>
@@ -25,7 +36,9 @@ export default function FileCard({ file, canDelete, onDelete }) {
         {isImage ? (
           <img className="file-thumb" src={file.fileUrl} alt={file.fileName} onClick={() => setZoomed(true)} />
         ) : (
-          <div className="file-icon">{TYPE_ICONS[file.fileType] || '📁'}</div>
+          <div className="file-icon">
+            <TypeIcon size={18} style={{ color: TYPE_COLORS[file.fileType] || '#64748b' }} />
+          </div>
         )}
 
         <div className="file-meta">

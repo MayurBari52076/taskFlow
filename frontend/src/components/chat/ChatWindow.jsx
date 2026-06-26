@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { FiSend, FiMessageCircle } from 'react-icons/fi';
 import { useSocketContext } from '../../context/SocketContext.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { messageService } from '../../services/messageService.js';
@@ -101,7 +102,9 @@ export default function ChatWindow({ taskId, members = [] }) {
       <div className="chat-messages">
         {loading && <p style={{ color: '#94a3b8', fontSize: '0.85rem' }}>Loading messages...</p>}
         {!loading && messages.length === 0 && (
-          <p style={{ color: '#94a3b8', fontSize: '0.85rem' }}>No messages yet. Say hello! 👋</p>
+          <p style={{ color: '#94a3b8', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+            <FiMessageCircle /> No messages yet. Say hello!
+          </p>
         )}
         {messages.map((msg) => (
           <MessageBubble key={msg._id} message={msg} isOwn={msg.sender?._id === user?.id} />
@@ -153,7 +156,7 @@ export default function ChatWindow({ taskId, members = [] }) {
           disabled={!connected}
         />
         <button className="chat-send-btn" type="submit" disabled={!connected || !text.trim()}>
-          ➤
+          <FiSend size={16} />
         </button>
       </form>
     </div>

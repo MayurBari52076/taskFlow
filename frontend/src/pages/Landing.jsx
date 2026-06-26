@@ -1,19 +1,23 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import {
+  FiCheckSquare, FiLayers, FiUsers, FiFolder, FiMessageCircle,
+  FiActivity, FiSearch, FiBarChart2, FiEdit3, FiZap,
+} from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext.jsx';
 import Navbar from '../components/layout/Navbar.jsx';
 import Footer from '../components/layout/Footer.jsx';
 import '../styles/landing.css';
 
 const FEATURES = [
-  { icon: '✅', title: 'Task Management', desc: 'Create, edit, and track tasks with priorities and due dates.' },
-  { icon: '🧩', title: 'Subtasks', desc: 'Break tasks down and watch progress update automatically.' },
-  { icon: '🤝', title: 'Team Collaboration', desc: 'Invite collaborators with role-based access control.' },
-  { icon: '📁', title: 'File Sharing', desc: 'Upload docs, code, and images right inside each task.' },
-  { icon: '💬', title: 'Real-time Chat', desc: 'WhatsApp-style chat scoped to every collaborative task.' },
-  { icon: '📜', title: 'Activity Tracking', desc: 'A full timeline of everything that happens on a task.' },
-  { icon: '🔍', title: 'Smart Search', desc: 'Search, filter, and sort tasks across your workspace.' },
-  { icon: '📊', title: 'Progress Tracking', desc: 'Visual progress bars and an analytics dashboard.' },
+  { icon: FiCheckSquare, title: 'Task Management', desc: 'Create, edit, and track tasks with priorities and due dates.' },
+  { icon: FiLayers, title: 'Subtasks', desc: 'Break tasks down and watch progress update automatically.' },
+  { icon: FiUsers, title: 'Team Collaboration', desc: 'Invite collaborators with role-based access control.' },
+  { icon: FiFolder, title: 'File Sharing', desc: 'Upload docs, code, and images right inside each task.' },
+  { icon: FiMessageCircle, title: 'Real-time Chat', desc: 'WhatsApp-style chat scoped to every collaborative task.' },
+  { icon: FiActivity, title: 'Activity Tracking', desc: 'A full timeline of everything that happens on a task.' },
+  { icon: FiSearch, title: 'Smart Search', desc: 'Search, filter, and sort tasks across your workspace.' },
+  { icon: FiBarChart2, title: 'Progress Tracking', desc: 'Visual progress bars and an analytics dashboard.' },
 ];
 
 const TEAM_AVATARS = ['Alex', 'Sam', 'Jordan', 'Mira'].map(
@@ -67,7 +71,9 @@ export default function Landing() {
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <div className="title">🎨 Design Landing Page</div>
+              <div className="title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <FiEdit3 size={14} /> Design Landing Page
+              </div>
               <div className="bar-track">
                 <div className="bar-fill" style={{ width: '70%' }} />
               </div>
@@ -84,7 +90,9 @@ export default function Landing() {
               animate={{ y: [0, 12, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
             >
-              <div className="title">🚀 Launch v2.0</div>
+              <div className="title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <FiZap size={14} /> Launch v2.0
+              </div>
               <div className="bar-track">
                 <div className="bar-fill" style={{ width: '45%', background: 'var(--color-warning)' }} />
               </div>
@@ -101,7 +109,9 @@ export default function Landing() {
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
             >
-              <div className="title">✅ Write Documentation</div>
+              <div className="title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <FiCheckSquare size={14} /> Write Documentation
+              </div>
               <div className="bar-track">
                 <div className="bar-fill" style={{ width: '100%' }} />
               </div>
@@ -129,7 +139,9 @@ export default function Landing() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
             >
-              <div className="icon">{f.icon}</div>
+              <div className="icon">
+                <f.icon size={26} />
+              </div>
               <h4>{f.title}</h4>
               <p>{f.desc}</p>
             </motion.div>

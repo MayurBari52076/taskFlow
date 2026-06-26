@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FiAward, FiInfo } from 'react-icons/fi';
 import { collabService } from '../../services/collabService.js';
 
 export default function CollaboratorsPanel({ task, isOwner, onTaskUpdate }) {
@@ -38,8 +39,9 @@ export default function CollaboratorsPanel({ task, isOwner, onTaskUpdate }) {
       <h3 style={{ fontSize: '0.95rem', marginBottom: '0.75rem' }}>Collaborators</h3>
 
       <ul style={{ listStyle: 'none', marginBottom: isOwner ? '1rem' : 0 }}>
-        <li style={{ fontSize: '0.85rem', padding: '0.3rem 0', color: '#64748b' }}>
-          👑 {task.owner?.name} <span style={{ color: '#94a3b8' }}>(Owner)</span>
+        <li style={{ fontSize: '0.85rem', padding: '0.3rem 0', color: '#64748b', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <FiAward size={14} style={{ color: 'var(--color-warning)' }} />
+          {task.owner?.name} <span style={{ color: '#94a3b8' }}>(Owner)</span>
         </li>
         {task.collaborators?.map((c) => (
           <li
@@ -112,8 +114,29 @@ export default function CollaboratorsPanel({ task, isOwner, onTaskUpdate }) {
           {feedback && (
             <ul style={{ listStyle: 'none', fontSize: '0.78rem' }}>
               {feedback.map((r, i) => (
-                <li key={i} style={{ color: r.status?.includes('invited') ? 'var(--color-success)' : '#64748b' }}>
-                  {r.email}: {r.status}
+                <li key={i} style={{ color: r.status?.includes('invited') ? 'var(--color-success)' : '#64748b', marginBottom: '0.4rem' }}>
+                  <div>{r.email}: {r.status}</div>
+                  {r.inviteLink && (
+                    <div style={{ marginTop: '0.2rem' }}>
+                      <input
+                        readOnly
+                        value={r.inviteLink}
+                        onClick={(e) => e.target.select()}
+                        style={{
+                          width: '100%',
+                          fontSize: '0.72rem',
+                          padding: '0.3rem 0.5rem',
+                          border: '1px solid var(--color-border)',
+                          borderRadius: 6,
+                          background: 'var(--color-bg)',
+                          color: 'var(--color-text)',
+                        }}
+                      />
+                      <span style={{ color: 'var(--color-text-muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                        <FiInfo size={12} /> click to select, copy this link and open it (e.g. in another browser/incognito window) to test accepting the invite
+                      </span>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
