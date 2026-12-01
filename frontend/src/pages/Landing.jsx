@@ -71,7 +71,7 @@ export default function Landing() {
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <div className="title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div className="title">
                 <FiEdit3 size={14} /> Design Landing Page
               </div>
               <div className="bar-track">
@@ -90,11 +90,11 @@ export default function Landing() {
               animate={{ y: [0, 12, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
             >
-              <div className="title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div className="title">
                 <FiZap size={14} /> Launch v2.0
               </div>
               <div className="bar-track">
-                <div className="bar-fill" style={{ width: '45%', background: 'var(--color-warning)' }} />
+                <div className="bar-fill" data-tone="warn" style={{ width: '45%' }} />
               </div>
               <div className="avatars">
                 {TEAM_AVATARS.slice(1, 4).map((src) => (
@@ -109,7 +109,7 @@ export default function Landing() {
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
             >
-              <div className="title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div className="title">
                 <FiCheckSquare size={14} /> Write Documentation
               </div>
               <div className="bar-track">
@@ -127,6 +127,7 @@ export default function Landing() {
 
       {/* --- Features --- */}
       <section className="landing-section" id="features">
+        <p className="eyebrow">01 / Features</p>
         <h2>Everything your team needs</h2>
         <p className="section-sub">One workspace for tasks, files, chat, and progress.</p>
         <div className="features-grid">
@@ -139,8 +140,11 @@ export default function Landing() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
             >
-              <div className="icon">
-                <f.icon size={26} />
+              <div className="feature-top">
+                <div className="icon">
+                  <f.icon size={26} aria-hidden="true" />
+                </div>
+                <span className="feature-idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <h4>{f.title}</h4>
               <p>{f.desc}</p>
@@ -151,6 +155,7 @@ export default function Landing() {
 
       {/* --- About --- */}
       <section className="landing-section about-section" id="about">
+        <p className="eyebrow">02 / About</p>
         <h2>Why teams choose TaskFlow</h2>
         <p className="section-sub">
           Built for teams who are tired of switching between five different apps just to finish one project.

@@ -1,111 +1,30 @@
-.settings-page {
-  padding: 2rem 1.5rem;
-  max-width: 640px;
-  margin: 0 auto;
-}
+/* =====================================================================
+   SETTINGS
+   ===================================================================== */
+.settings-page { max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-7); }
 
-.settings-section {
-  background: var(--color-surface);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  padding: 1.5rem;
-  margin-bottom: 1.25rem;
-}
+.settings-section { margin-bottom: var(--sp-6); padding: var(--sp-5); background: var(--surface); border: var(--bw) solid var(--line); box-shadow: var(--shadow); }
+.settings-section > h3 { margin-bottom: var(--sp-4); padding-bottom: var(--sp-2); border-bottom: var(--bw) solid var(--line); font-family: var(--font-mono); font-size: var(--fs-sm); letter-spacing: 0.14em; text-transform: uppercase; }
 
-.settings-section h3 {
-  font-size: 1rem;
-  margin-bottom: 1rem;
-  color: var(--color-text);
-}
+.settings-avatar-row { display: flex; align-items: center; gap: var(--sp-4); margin-bottom: var(--sp-5); }
+.settings-avatar-row img { width: 4.5rem; height: 4.5rem; object-fit: cover; border: var(--bw) solid var(--line); border-radius: 0; box-shadow: var(--shadow); }
 
-.settings-avatar-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
+.settings-field { margin-bottom: var(--sp-4); }
+.settings-field label { display: block; margin-bottom: var(--sp-1); font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.settings-field input { width: 100%; }
 
-.settings-avatar-row img {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--color-border);
-}
+.settings-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-5); padding-bottom: var(--sp-4); border-bottom: var(--bw) dashed var(--line); }
+.settings-toggle-label { font-weight: 700; }
 
-.settings-field {
-  margin-bottom: 0.9rem;
-}
+.theme-switch { position: relative; width: 3.4rem; height: 1.9rem; flex-shrink: 0; background: var(--bg); border: var(--bw) solid var(--line); cursor: pointer; }
+.theme-switch .knob { position: absolute; top: 0.2rem; left: 0.2rem; width: 1.2rem; height: 1.2rem; background: var(--ink); transition: transform var(--dur) var(--ease); }
+.theme-switch.on { background: var(--accent); }
+.theme-switch.on .knob { transform: translateX(1.5rem); background: var(--accent-ink); }
 
-.settings-field label {
-  display: block;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  margin-bottom: 0.3rem;
-}
+.settings-success { margin-top: var(--sp-3); font-size: var(--fs-sm); font-weight: 700; color: var(--ok); }
+.settings-error { margin-top: var(--sp-3); font-size: var(--fs-sm); font-weight: 700; color: var(--bad); }
 
-.settings-field input {
-  width: 100%;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  font-size: 0.88rem;
-  font-family: var(--font-body);
-  background: var(--color-input-bg);
-  color: var(--color-text);
-}
-
-.settings-toggle-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.theme-switch {
-  position: relative;
-  width: 46px;
-  height: 26px;
-  border-radius: 14px;
-  background: var(--color-border);
-  border: none;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.theme-switch.on {
-  background: var(--color-primary);
-}
-
-.theme-switch .knob {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.15s ease;
-}
-
-.theme-switch.on .knob {
-  transform: translateX(20px);
-}
-
-.settings-success {
-  color: var(--color-success);
-  font-size: 0.82rem;
-  margin-top: 0.5rem;
-}
-
-.settings-error {
-  color: var(--color-danger);
-  font-size: 0.82rem;
-  margin-top: 0.5rem;
-}
-
-@media (max-width: 480px) {
-  .settings-page {
-    padding: 1.25rem 1rem;
-  }
+@media (max-width: 560px) {
+  .settings-page { padding: var(--sp-5) var(--sp-4) var(--sp-6); }
+  .settings-section { padding: var(--sp-4); }
 }

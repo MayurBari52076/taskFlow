@@ -28,39 +28,18 @@ export default function SubtaskList({ taskId, subtasks, onChange, canEdit = true
   };
 
   return (
-    <div>
-      <h3 style={{ fontSize: '0.95rem', marginBottom: '0.6rem' }}>Subtasks</h3>
+    <div className="subtasks">
+      <h3 className="section-title">Subtasks</h3>
 
-      {subtasks.length === 0 && <p style={{ color: '#94a3b8', fontSize: '0.85rem' }}>No subtasks yet.</p>}
+      {subtasks.length === 0 && <p className="empty">No subtasks yet.</p>}
 
-      <ul style={{ listStyle: 'none' }}>
+      <ul className="subtask-list">
         {subtasks.map((sub) => (
-          <li
-            key={sub._id}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.6rem',
-              padding: '0.4rem 0',
-              borderBottom: '1px solid #f1f5f9',
-            }}
-          >
-            <input type="checkbox" checked={sub.completed} disabled={!canEdit} onChange={() => handleToggle(sub)} />
-            <span
-              style={{
-                flex: 1,
-                fontSize: '0.9rem',
-                textDecoration: sub.completed ? 'line-through' : 'none',
-                color: sub.completed ? '#94a3b8' : 'var(--color-dark)',
-              }}
-            >
-              {sub.title}
-            </span>
+          <li key={sub._id} className="subtask" data-done={sub.completed}>
+            <input type="checkbox" checked={sub.completed} disabled={!canEdit} onChange={() => handleToggle(sub)} aria-label={sub.title} />
+            <span className="subtask__title">{sub.title}</span>
             {canEdit && (
-              <button
-                onClick={() => handleDelete(sub)}
-                style={{ background: 'none', border: 'none', color: 'var(--color-danger)', fontSize: '0.8rem' }}
-              >
+              <button type="button" onClick={() => handleDelete(sub)} className="btn btn-ghost btn-sm is-danger">
                 Remove
               </button>
             )}
@@ -69,33 +48,15 @@ export default function SubtaskList({ taskId, subtasks, onChange, canEdit = true
       </ul>
 
       {canEdit && (
-        <form onSubmit={handleAdd} style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>
+        <form onSubmit={handleAdd} className="subtask-form">
           <input
             type="text"
             placeholder="Add a subtask..."
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
-            style={{
-              flex: 1,
-              padding: '0.5rem 0.7rem',
-              border: '1px solid #e2e8f0',
-              borderRadius: 8,
-              fontSize: '0.85rem',
-            }}
+            aria-label="New subtask title"
           />
-          <button
-            type="submit"
-            disabled={submitting}
-            style={{
-              background: 'var(--color-primary)',
-              color: '#fff',
-              border: 'none',
-              borderRadius: 8,
-              padding: '0.5rem 1rem',
-              fontSize: '0.85rem',
-              fontWeight: 600,
-            }}
-          >
+          <button type="submit" disabled={submitting} className="btn btn-primary">
             Add
           </button>
         </form>

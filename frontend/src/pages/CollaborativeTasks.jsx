@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { taskService } from '../services/taskService.js';
 import TaskCard from '../components/tasks/TaskCard.jsx';
+import SkeletonList from '../components/ui/Skeleton.jsx';
 import '../styles/tasks.css';
 
 export default function CollaborativeTasks() {
@@ -29,23 +30,25 @@ export default function CollaborativeTasks() {
 
   return (
     <div className="tasks-page">
-      <h1 style={{ marginBottom: '1.25rem' }}>Collaborative Tasks</h1>
+      <header className="page-head">
+        <h1>Collaborative Tasks</h1>
+      </header>
 
       <div className="tasks-toolbar">
-        <input placeholder="Search tasks..." value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select value={status} onChange={(e) => setStatus(e.target.value)}>
+        <input placeholder="Search tasks..." aria-label="Search tasks" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status">
           <option value="">All statuses</option>
           <option value="pending">Pending</option>
           <option value="active">Active</option>
           <option value="completed">Completed</option>
         </select>
-        <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+        <select value={priority} onChange={(e) => setPriority(e.target.value)} aria-label="Filter by priority">
           <option value="">All priorities</option>
           <option value="low">Low</option>
           <option value="medium">Medium</option>
           <option value="high">High</option>
         </select>
-        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort tasks">
           <option value="newest">Newest</option>
           <option value="oldest">Oldest</option>
           <option value="due">Due Date</option>
@@ -54,13 +57,15 @@ export default function CollaborativeTasks() {
       </div>
 
       {loading ? (
-        <p>Loading tasks...</p>
+        <SkeletonList label="Loading tasks..." />
       ) : tasks.length === 0 ? (
-        <p style={{ color: 'var(--color-text-muted)' }}>
+        <p className="empty">
           You&apos;re not collaborating on any tasks yet. Ask an owner to invite you!
         </p>
       ) : (
-        tasks.map((task) => <TaskCard key={task._id} task={task} />)
+        <div className="task-list">
+          {tasks.map((task) => <TaskCard key={task._id} task={task} />)}
+        </div>
       )}
     </div>
   );

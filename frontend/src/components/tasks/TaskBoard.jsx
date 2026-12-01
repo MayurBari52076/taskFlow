@@ -8,8 +8,6 @@ const COLUMNS = [
   { id: 'completed', label: 'Completed' },
 ];
 
-const PRIORITY_COLORS = { low: '#10b981', medium: '#f59e0b', high: '#ef4444' };
-
 export default function TaskBoard({ tasks, onTasksChange }) {
   const grouped = COLUMNS.reduce((acc, col) => {
     acc[col.id] = tasks.filter((t) => t.status === col.id);
@@ -43,6 +41,7 @@ export default function TaskBoard({ tasks, onTasksChange }) {
             {(provided, snapshot) => (
               <div
                 className={`board-column ${snapshot.isDraggingOver ? 'drag-over' : ''}`}
+                data-status={col.id}
                 ref={provided.innerRef}
                 {...provided.droppableProps}
               >
@@ -60,10 +59,10 @@ export default function TaskBoard({ tasks, onTasksChange }) {
                         ref={dragProvided.innerRef}
                         {...dragProvided.draggableProps}
                         {...dragProvided.dragHandleProps}
-                        style={{ ...dragProvided.draggableProps.style, display: 'block' }}
+                        style={dragProvided.draggableProps.style}
                       >
-                        <span className="priority-dot" style={{ background: PRIORITY_COLORS[task.priority] }} />
-                        {task.title}
+                        <span className="priority-dot" data-priority={task.priority} title={task.priority} />
+                        <span className="board-card__title">{task.title}</span>
                       </Link>
                     )}
                   </Draggable>

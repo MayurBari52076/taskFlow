@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import AuthShell from '../components/layout/AuthShell.jsx';
 import '../styles/auth.css';
 
 export default function Login() {
@@ -27,12 +28,12 @@ export default function Login() {
   };
 
   return (
-    <div className="auth-page">
+    <AuthShell>
       <div className="auth-card">
         <h1>Welcome back</h1>
         <p className="subtitle">Log in to continue to TaskFlow</p>
 
-        {authError && <div className="auth-error">{authError}</div>}
+        {authError && <div className="auth-error" role="alert">{authError}</div>}
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <div>
@@ -70,6 +71,6 @@ export default function Login() {
           Don&apos;t have an account? <Link to="/register">Register</Link>
         </p>
       </div>
-    </div>
+    </AuthShell>
   );
 }

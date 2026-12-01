@@ -1,0 +1,134 @@
+/* =====================================================================
+   APPEARANCE: trigger button + slide-in drawer + the picker controls.
+   Swatches and font samples scope data-theme / data-*font on themselves,
+   so they preview their own palette/font without touching app state.
+   ===================================================================== */
+
+.ap-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  padding: var(--sp-2) var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--bw) solid var(--line);
+  box-shadow: var(--shadow);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.ap-trigger:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lg); }
+.ap-trigger:active { transform: translate(var(--off), var(--off)); box-shadow: 0 0 0 0 var(--shadow-c); }
+.ap-trigger--rail { width: 100%; justify-content: flex-start; }
+
+.ap-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1900;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  animation: ap-fade 0.15s ease-out;
+}
+
+.ap-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  width: min(440px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  border-left: var(--bw-lg) solid var(--line);
+  box-shadow: calc(-1 * var(--off-lg)) 0 0 0 var(--shadow-c);
+  animation: ap-slide 0.2s var(--ease);
+}
+
+.ap-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: var(--bw) solid var(--line);
+}
+.ap-drawer__body { overflow-y: auto; padding: var(--sp-5); flex: 1; }
+
+@keyframes ap-slide { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes ap-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- panel contents ---------- */
+.ap-panel { display: grid; gap: var(--sp-5); }
+.ap-section { border: 0; min-width: 0; }
+.ap-section > legend { padding: 0; margin-bottom: var(--sp-3); }
+
+.ap-grid { display: grid; gap: var(--sp-3); }
+.ap-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.ap-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  cursor: pointer;
+  background: var(--surface);
+  border: var(--bw) solid var(--line);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.ap-opt:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); }
+.ap-opt:has(input:checked) { background: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow); }
+.ap-opt:has(input:focus-visible) { outline: var(--focus); outline-offset: 3px; }
+.ap-opt input { position: absolute; opacity: 0; pointer-events: none; }
+
+.ap-opt--col { flex-direction: column; align-items: stretch; gap: var(--sp-2); }
+
+.ap-swatch {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  height: 2.4rem;
+  border: var(--bw) solid var(--line);
+  background: var(--bg);
+  overflow: hidden;
+}
+.ap-swatch i:nth-child(1) { background: var(--surface); }
+.ap-swatch i:nth-child(2) { background: var(--accent); }
+.ap-swatch i:nth-child(3) { background: var(--ink); }
+
+.ap-name { font-weight: 700; font-size: var(--fs-sm); line-height: 1.2; }
+.ap-note { font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.ap-sample { font-size: 1.5rem; line-height: 1; min-width: 2.6rem; }
+.ap-sample--h { font-family: var(--font-heading); font-weight: var(--h-weight); text-transform: var(--h-case); font-size: calc(1.5rem * var(--h-scale)); letter-spacing: var(--h-ls); }
+.ap-sample--b { font-family: var(--font-body); font-weight: 600; }
+.ap-sample--m { font-family: var(--font-mono); font-weight: 700; }
+.ap-fontname { display: grid; gap: 0.1rem; min-width: 0; }
+.ap-fontname .ap-name { font-family: var(--font-body); }
+
+.ap-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+.ap-seg .ap-opt { justify-content: center; text-align: center; padding: var(--sp-2) var(--sp-3); margin-left: calc(-1 * var(--bw)); }
+.ap-seg .ap-opt:first-child { margin-left: 0; }
+.ap-seg .ap-opt:hover { transform: none; box-shadow: none; }
+
+.ap-check {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  cursor: pointer;
+  background: var(--surface);
+  border: var(--bw) solid var(--line);
+  font-weight: 600;
+}
+.ap-check input { position: static; opacity: 1; pointer-events: auto; }
+
+@media (max-width: 420px) {
+  .ap-grid--2 { grid-template-columns: 1fr; }
+}

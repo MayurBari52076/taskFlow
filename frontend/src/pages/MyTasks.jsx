@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { FiDownload } from 'react-icons/fi';
 import { taskService } from '../services/taskService.js';
 import TaskCard from '../components/tasks/TaskCard.jsx';
+import SkeletonList from '../components/ui/Skeleton.jsx';
 import { exportTasksToCSV } from '../utils/exportCsv.js';
 import '../styles/tasks.css';
 
@@ -47,34 +48,20 @@ export default function MyTasks() {
 
   return (
     <div className="tasks-page">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+      <header className="page-head">
         <h1>My Tasks</h1>
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
-          <button
-            onClick={() => exportTasksToCSV(tasks, 'my-tasks.csv')}
-            style={{
-              background: 'none',
-              border: '1px solid var(--color-border)',
-              color: 'var(--color-text)',
-              borderRadius: 8,
-              padding: '0.55rem 1rem',
-              fontSize: '0.85rem',
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-            }}
-          >
-            <FiDownload size={15} /> Export CSV
+        <div className="page-head__actions">
+          <button onClick={() => exportTasksToCSV(tasks, 'my-tasks.csv')} className="btn">
+            <FiDownload size={15} aria-hidden="true" /> Export CSV
           </button>
           <button className="btn-primary" onClick={() => setShowForm((s) => !s)}>
             {showForm ? 'Cancel' : '+ New Task'}
           </button>
         </div>
-      </div>
+      </header>
 
       {showForm && (
-        <form className="task-form-card" onSubmit={handleCreate}>
+        <form className="task-form-card" onSubmit={handleCreate} aria-label="New task">
           <div className="row">
             <input
               placeholder="Task title"
@@ -91,7 +78,7 @@ export default function MyTasks() {
             />
           </div>
           <div className="row">
-            <select value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value })}>
+            <select value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value })} aria-label="Priority">
               <option value="low">Low priority</option>
               <option value="medium">Medium priority</option>
               <option value="high">High priority</option>
@@ -110,20 +97,20 @@ export default function MyTasks() {
       )}
 
       <div className="tasks-toolbar">
-        <input placeholder="Search tasks..." value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select value={status} onChange={(e) => setStatus(e.target.value)}>
+        <input placeholder="Search tasks..." aria-label="Search tasks" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status">
           <option value="">All statuses</option>
           <option value="pending">Pending</option>
           <option value="active">Active</option>
           <option value="completed">Completed</option>
         </select>
-        <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+        <select value={priority} onChange={(e) => setPriority(e.target.value)} aria-label="Filter by priority">
           <option value="">All priorities</option>
           <option value="low">Low</option>
           <option value="medium">Medium</option>
           <option value="high">High</option>
         </select>
-        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort tasks">
           <option value="newest">Newest</option>
           <option value="oldest">Oldest</option>
           <option value="due">Due Date</option>
@@ -132,11 +119,13 @@ export default function MyTasks() {
       </div>
 
       {loading ? (
-        <p>Loading tasks...</p>
+        <SkeletonList label="Loading tasks..." />
       ) : tasks.length === 0 ? (
-        <p style={{ color: '#94a3b8' }}>No tasks found. Create your first one above!</p>
+        <p className="empty">No tasks found. Create your first one above!</p>
       ) : (
-        tasks.map((task) => <TaskCard key={task._id} task={task} />)
+        <div className="task-list">
+          {tasks.map((task) => <TaskCard key={task._id} task={task} />)}
+        </div>
       )}
     </div>
   );

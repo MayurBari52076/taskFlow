@@ -100,10 +100,10 @@ export default function ChatWindow({ taskId, members = [] }) {
   return (
     <div className="chat-window">
       <div className="chat-messages">
-        {loading && <p style={{ color: '#94a3b8', fontSize: '0.85rem' }}>Loading messages...</p>}
+        {loading && <p className="chat-note">Loading messages...</p>}
         {!loading && messages.length === 0 && (
-          <p style={{ color: '#94a3b8', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: 6 }}>
-            <FiMessageCircle /> No messages yet. Say hello!
+          <p className="chat-note">
+            <FiMessageCircle aria-hidden="true" /> No messages yet. Say hello!
           </p>
         )}
         {messages.map((msg) => (
@@ -112,34 +112,18 @@ export default function ChatWindow({ taskId, members = [] }) {
         <div ref={bottomRef} />
       </div>
 
-      {typingUser && <div className="chat-typing">{typingUser} is typing...</div>}
+      {typingUser && <div className="chat-typing" aria-live="polite">{typingUser} is typing...</div>}
 
-      <form className="chat-input-bar" onSubmit={handleSend} style={{ position: 'relative' }}>
+      <form className="chat-input-bar" onSubmit={handleSend}>
         {matchingMembers.length > 0 && (
-          <div
-            style={{
-              position: 'absolute',
-              bottom: '100%',
-              left: '0.6rem',
-              background: 'var(--color-surface)',
-              border: '1px solid var(--color-border)',
-              borderRadius: 8,
-              boxShadow: 'var(--shadow-card)',
-              marginBottom: '0.4rem',
-              overflow: 'hidden',
-              minWidth: 160,
-            }}
-          >
+          <div className="mention-menu" role="listbox" aria-label="Mention a member">
             {matchingMembers.map((m) => (
               <div
                 key={m._id}
+                className="mention-item"
+                role="option"
+                aria-selected="false"
                 onClick={() => handleSelectMention(m.name)}
-                style={{
-                  padding: '0.5rem 0.75rem',
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                  color: 'var(--color-text)',
-                }}
                 onMouseDown={(e) => e.preventDefault()}
               >
                 @{m.name}
@@ -156,7 +140,7 @@ export default function ChatWindow({ taskId, members = [] }) {
           disabled={!connected}
         />
         <button className="chat-send-btn" type="submit" disabled={!connected || !text.trim()}>
-          <FiSend size={16} />
+          <FiSend size={16} aria-label="Send" />
         </button>
       </form>
     </div>

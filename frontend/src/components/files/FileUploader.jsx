@@ -49,22 +49,22 @@ export default function FileUploader({ taskId, onUploaded }) {
       >
         {uploading ? (
           <>
-            <p style={{ fontSize: '0.85rem' }}>Uploading... {progress}%</p>
+            <p className="file-uploader__text">Uploading... {progress}%</p>
             <div className="file-progress-bar">
               <div style={{ width: `${progress}%` }} />
             </div>
           </>
         ) : (
           <>
-            <p style={{ fontSize: '0.9rem', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-              <FiPaperclip /> Click or drag a file here to upload
+            <p className="file-uploader__text file-uploader__text--cta">
+              <FiPaperclip aria-hidden="true" /> Click or drag a file here to upload
             </p>
             <p className="hint">{ALLOWED_HINT}</p>
           </>
         )}
         <input ref={inputRef} type="file" onChange={(e) => handleFiles(e.target.files)} />
       </div>
-      {error && <p style={{ color: 'var(--color-danger)', fontSize: '0.8rem', marginTop: '-0.5rem' }}>{error}</p>}
+      {error && <p className="file-error" role="alert">{error}</p>}
     </div>
   );
 }

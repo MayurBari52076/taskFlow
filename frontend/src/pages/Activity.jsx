@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { activityService } from '../services/activityService.js';
+import SkeletonList from '../components/ui/Skeleton.jsx';
 import '../styles/tasks.css';
+import '../styles/activity.css';
 
 function timeAgo(dateStr) {
   const diff = Date.now() - new Date(dateStr).getTime();
@@ -27,45 +29,39 @@ export default function Activity() {
 
   return (
     <div className="tasks-page">
-      <h1 style={{ marginBottom: '1.25rem' }}>Activity</h1>
+      <header className="page-head">
+        <h1>Activity</h1>
+      </header>
 
-      {loading && <p>Loading...</p>}
+      {loading && <SkeletonList label="Loading..." />}
       {!loading && activity.length === 0 && (
-        <p style={{ color: '#94a3b8' }}>No activity yet. Start by creating or joining a task!</p>
+        <p className="empty">No activity yet. Start by creating or joining a task!</p>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+      <ol className="timeline">
         {activity.map((a) => (
-          <div
-            key={a._id}
-            style={{
-              background: '#fff',
-              borderRadius: 10,
-              boxShadow: 'var(--shadow-card)',
-              padding: '0.75rem 1rem',
-              display: 'flex',
-              gap: '0.7rem',
-              alignItems: 'center',
-            }}
-          >
-            <img
-              src={a.user?.avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${a.user?.name || '?'}`}
-              alt={a.user?.name}
-              style={{ width: 32, height: 32, borderRadius: '50%', flexShrink: 0 }}
-            />
-            <div style={{ flex: 1, fontSize: '0.85rem' }}>
-              <strong>{a.user?.name}</strong> {a.action}
-              {a.taskTitle && (
-                <>
-                  {' '}
-                  in <Link to={`/tasks/${a.taskId}`} style={{ color: 'var(--color-primary)' }}>{a.taskTitle}</Link>
-                </>
-              )}
+          <li key={a._id} className="tl-item">
+            <span className="tl-node" aria-hidden="true" />
+            <div className="tl-card">
+              <img
+                src={a.user?.avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${a.user?.name || '?'}`}
+                alt={a.user?.name}
+                className="sq-avatar tl-avatar"
+              />
+              <div className="tl-text">
+                <strong>{a.user?.name}</strong> {a.action}
+                {a.taskTitle && (
+                  <>
+                    {' '}
+                    in <Link to={`/tasks/${a.taskId}`} className="tl-link">{a.taskTitle}</Link>
+                  </>
+                )}
+              </div>
+              <span className="tl-time">{timeAgo(a.timestamp)}</span>
             </div>
-            <span style={{ fontSize: '0.72rem', color: '#94a3b8', whiteSpace: 'nowrap' }}>{timeAgo(a.timestamp)}</span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }

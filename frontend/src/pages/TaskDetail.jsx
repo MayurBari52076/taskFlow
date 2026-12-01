@@ -10,6 +10,7 @@ import CollaboratorsPanel from '../components/tasks/CollaboratorsPanel.jsx';
 import ChatWindow from '../components/chat/ChatWindow.jsx';
 import FileUploader from '../components/files/FileUploader.jsx';
 import FileCard from '../components/files/FileCard.jsx';
+import SkeletonList from '../components/ui/Skeleton.jsx';
 import '../styles/tasks.css';
 import '../styles/files.css';
 
@@ -63,74 +64,77 @@ export default function TaskDetail() {
     navigate('/my-tasks');
   };
 
-  if (loading) return <p className="tasks-page">Loading...</p>;
+  if (loading) return <div className="tasks-page"><SkeletonList label="Loading..." rows={3} /></div>;
   if (!task) return <p className="tasks-page">Task not found.</p>;
 
   const canEdit = role === 'owner' || role === 'collaborator';
 
   return (
-    <div className="tasks-page">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div>
+    <div className="tasks-page td">
+      <header className="td-head">
+        <div className="td-head__main">
           <h1>{task.title}</h1>
-          <p style={{ color: '#64748b' }}>{task.description}</p>
+          <p className="td-desc">{task.description}</p>
         </div>
-        {role === 'owner' && (
-          <button onClick={handleDelete} style={{ background: 'none', border: 'none', color: 'var(--color-danger)' }}>
-            Delete Task
-          </button>
-        )}
-      </div>
+        <div className="td-head__side">
+          {role && <span className="tag" data-role={role}>{role}</span>}
+          {role === 'owner' && (
+            <button onClick={handleDelete} className="btn btn-danger btn-sm">
+              Delete Task
+            </button>
+          )}
+        </div>
+      </header>
 
-      <div style={{ margin: '1rem 0' }}>
+      <div className="td-progress">
         <ProgressBar progress={task.progress} />
       </div>
 
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', fontSize: '0.8rem', color: '#64748b' }}>
-        <span>Status: <strong>{task.status}</strong></span>
-        <span>•</span>
-        <span>Priority: <strong>{task.priority}</strong></span>
-        {task.dueDate && (
-          <>
-            <span>•</span>
-            <span>Due: {new Date(task.dueDate).toLocaleDateString()}</span>
-          </>
-        )}
+      <div className="td-meta">
+        <span className="td-meta__item">Status: <strong className="tag" data-status={task.status}>{task.status}</strong></span>
+        <span className="td-meta__item">Priority: <strong className="tag" data-priority={task.priority}>{task.priority}</strong></span>
+        {task.dueDate && <span className="td-meta__item">Due: {new Date(task.dueDate).toLocaleDateString()}</span>}
       </div>
 
-      <div className="task-form-card">
-        <SubtaskList taskId={task._id} subtasks={subtasks} onChange={handleSubtaskChange} canEdit={canEdit} />
-      </div>
+      {role === 'viewer' && <p className="td-readonly">Read-only: you are a viewer on this task.</p>}
 
-      <CollaboratorsPanel task={task} isOwner={role === 'owner'} onTaskUpdate={setTask} />
+      <div className="td-grid">
+        <section className="td-sub task-form-card">
+          <SubtaskList taskId={task._id} subtasks={subtasks} onChange={handleSubtaskChange} canEdit={canEdit} />
+        </section>
 
-      <div style={{ marginTop: '1.5rem' }}>
-        <h3 style={{ fontSize: '0.95rem', marginBottom: '0.6rem' }}>Task Chat</h3>
-        <ChatWindow
-          taskId={task._id}
-          members={[
-            task.owner,
-            ...(task.collaborators || []).map((c) => c.user),
-          ].filter(Boolean)}
-        />
-      </div>
+        <section className="td-collab">
+          <CollaboratorsPanel task={task} isOwner={role === 'owner'} onTaskUpdate={setTask} />
+        </section>
 
-      <div style={{ marginTop: '1.5rem' }}>
-        <h3 style={{ fontSize: '0.95rem', marginBottom: '0.6rem' }}>Files</h3>
-        {canEdit && (
-          <FileUploader taskId={task._id} onUploaded={(file) => setFiles((prev) => [file, ...prev])} />
-        )}
-        <div className="file-list">
-          {files.length === 0 && <p style={{ color: '#94a3b8', fontSize: '0.85rem' }}>No files yet.</p>}
-          {files.map((file) => (
-            <FileCard
-              key={file._id}
-              file={file}
-              canDelete={role === 'owner' || file.uploader?._id === user?.id}
-              onDelete={handleFileDelete}
-            />
-          ))}
-        </div>
+        <section className="td-chat">
+          <h3 className="section-title">Task Chat</h3>
+          <ChatWindow
+            taskId={task._id}
+            members={[
+              task.owner,
+              ...(task.collaborators || []).map((c) => c.user),
+            ].filter(Boolean)}
+          />
+        </section>
+
+        <section className="td-files">
+          <h3 className="section-title">Files</h3>
+          {canEdit && (
+            <FileUploader taskId={task._id} onUploaded={(file) => setFiles((prev) => [file, ...prev])} />
+          )}
+          <div className="file-list">
+            {files.length === 0 && <p className="empty">No files yet.</p>}
+            {files.map((file) => (
+              <FileCard
+                key={file._id}
+                file={file}
+                canDelete={role === 'owner' || file.uploader?._id === user?.id}
+                onDelete={handleFileDelete}
+              />
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

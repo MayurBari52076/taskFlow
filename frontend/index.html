@@ -1,15 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="charcoal-lime">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TaskFlow</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!--
+      Pre-paint appearance script: applies the saved theme/fonts/density BEFORE first paint so
+      there is no flash of the wrong theme. Keep in sync with src/context/ThemeContext.jsx.
+      Fonts are self-hosted (Fontsource) - no third-party font CDN requests.
+    -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var s = JSON.parse(localStorage.getItem('tf-appearance') || 'null') || {};
+          var themes = ['charcoal-lime', 'paper', 'midnight', 'sunset', 'terminal', 'high-contrast'];
+          var t = s.theme;
+          if (themes.indexOf(t) < 0) {
+            var legacy = localStorage.getItem('theme');
+            t = legacy === 'light' ? 'paper' : legacy === 'dark' ? 'charcoal-lime'
+              : (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : 'charcoal-lime');
+          }
+          d.setAttribute('data-theme', t);
+          d.setAttribute('data-hfont', s.heading || 'space-grotesk');
+          d.setAttribute('data-bfont', s.body || 'instrument-sans');
+          d.setAttribute('data-mfont', s.mono || 'jetbrains-mono');
+          d.setAttribute('data-density', s.density === 'compact' ? 'compact' : 'comfortable');
+          d.setAttribute('data-motion', s.reduceMotion ? 'reduce' : 'full');
+          d.setAttribute('data-scale', [90, 100, 115, 130].indexOf(s.scale) >= 0 ? String(s.scale) : '100');
+        } catch (e) {
+          d.setAttribute('data-theme', 'charcoal-lime');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

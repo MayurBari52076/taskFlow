@@ -1,27 +1,17 @@
 export default function ProgressBar({ progress = 0 }) {
-  const color = progress === 100 ? 'var(--color-success)' : 'var(--color-primary)';
-
   return (
-    <div>
+    <div className="pbar-wrap">
       <div
-        style={{
-          height: 8,
-          borderRadius: 6,
-          background: '#e2e8f0',
-          overflow: 'hidden',
-        }}
+        className="pbar"
+        role="progressbar"
+        aria-valuenow={progress}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`${progress}% completed`}
       >
-        <div
-          style={{
-            height: '100%',
-            width: `${progress}%`,
-            background: color,
-            borderRadius: 6,
-            transition: 'width 0.25s ease',
-          }}
-        />
+        <div className="pbar__fill" data-done={progress === 100} style={{ width: `${progress}%` }} />
       </div>
-      <span style={{ fontSize: '0.75rem', color: '#64748b' }}>{progress}% completed</span>
+      <span className="pbar__label">{progress}% completed</span>
     </div>
   );
 }

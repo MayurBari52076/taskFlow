@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import AuthShell from '../components/layout/AuthShell.jsx';
 import '../styles/auth.css';
 
 export default function Register() {
@@ -36,22 +37,22 @@ export default function Register() {
   };
 
   return (
-    <div className="auth-page">
+    <AuthShell>
       <div className="auth-card">
         <h1>Create your account</h1>
         <p className="subtitle">Start organizing and collaborating with TaskFlow</p>
 
-        {authError && <div className="auth-error">{authError}</div>}
+        {authError && <div className="auth-error" role="alert">{authError}</div>}
 
         <form className="auth-form" onSubmit={handleSubmit}>
-          <div style={{ textAlign: 'center' }}>
-            <label htmlFor="avatar" style={{ cursor: 'pointer' }}>
+          <div className="avatar-pick">
+            <label htmlFor="avatar" className="avatar-pick__label">
               <img
                 src={avatarPreview || 'https://api.dicebear.com/7.x/initials/svg?seed=TF'}
                 alt="Avatar preview"
-                style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: '2px solid #e2e8f0' }}
+                className="avatar-pick__img"
               />
-              <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: 4 }}>Add profile picture</div>
+              <span className="avatar-pick__text">Add profile picture</span>
             </label>
             <input id="avatar" type="file" accept="image/*" onChange={handleAvatarChange} hidden />
           </div>
@@ -97,6 +98,6 @@ export default function Register() {
           Already have an account? <Link to="/login">Log In</Link>
         </p>
       </div>
-    </div>
+    </AuthShell>
   );
 }

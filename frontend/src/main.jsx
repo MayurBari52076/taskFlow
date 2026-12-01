@@ -7,6 +7,8 @@ import { SocketProvider } from './context/SocketContext.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import './styles/variables.css';
 import './styles/global.css';
+import './styles/ui.css';
+import './styles/appearance.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

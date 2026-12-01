@@ -1,37 +1,200 @@
+/* =====================================================================
+   DESIGN TOKENS - the only place colours are defined.
+   Components read var(--token). Themes are [data-theme='id'] blocks, which
+   also work when scoped on a single element (used by the live swatches).
+   All six palettes were checked for WCAG AA (text 4.5:1, borders/focus 3:1).
+   ===================================================================== */
+
 :root {
-  --color-primary: #6366f1;
-  --color-secondary: #8b5cf6;
-  --color-bg: #f8fafc;
-  --color-dark: #0f172a;
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
+  /* geometry */
+  --bw: 2px;            /* border width */
+  --bw-lg: 3px;
+  --r: 0px;             /* radius scale: sharp by default */
+  --r-sm: 2px;
+  --off: 4px;           /* hard shadow offset */
+  --off-lg: 6px;
+  --shadow: var(--off) var(--off) 0 0 var(--shadow-c);
+  --shadow-lg: var(--off-lg) var(--off-lg) 0 0 var(--shadow-c);
+  --focus: 3px solid var(--accent);
 
-  --font-heading: 'Poppins', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  /* spacing scale (multiplied by density) */
+  --d: 1;
+  --sp-1: calc(0.25rem * var(--d));
+  --sp-2: calc(0.5rem * var(--d));
+  --sp-3: calc(0.75rem * var(--d));
+  --sp-4: calc(1rem * var(--d));
+  --sp-5: calc(1.5rem * var(--d));
+  --sp-6: calc(2rem * var(--d));
+  --sp-7: calc(3rem * var(--d));
+  --sp-8: calc(4.5rem * var(--d));
 
-  --radius-md: 10px;
-  --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.08);
+  /* type scale */
+  --fs-xs: 0.72rem;
+  --fs-sm: 0.84rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 120ms;
+
+  /* default font stacks (overridden by [data-hfont]/[data-bfont]/[data-mfont]) */
+  --font-heading: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --h-weight: 700;
+  --h-ls: -0.02em;
+  --h-lh: 1.04;
+  --h-scale: 1;
+  --h-case: none;
 }
 
-/* Light theme (default) */
-[data-theme='light'] {
-  --color-text: #0f172a;
-  --color-text-secondary: #64748b;
-  --color-text-muted: #94a3b8;
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-input-bg: #ffffff;
+/* ---------- THEMES ---------- */
+
+/* 1. Charcoal Lime - dark, electric lime (default dark) */
+:root,
+[data-theme='charcoal-lime'] {
+  color-scheme: dark;
+  --bg: #0e0e0d;
+  --surface: #1a1a17;
+  --ink: #f4f4ea;
+  --dim: #a9a99c;
+  --line: #d8d8cb;
+  --accent: #c8ff2e;
+  --accent-ink: #0e0e0d;
+  --ok: #5ee08a;
+  --warn: #ffc53d;
+  --bad: #ff7a7a;
+  --info: #6db3ff;
+  --shadow-c: #c8ff2e;
 }
 
-/* Dark theme */
-[data-theme='dark'] {
-  --color-bg: #0f172a;
-  --color-text: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
-  --color-surface: #1e293b;
-  --color-border: #334155;
-  --color-input-bg: #0f172a;
-  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.4);
+/* 2. Paper - light, warm cream, calm deep green (default light) */
+[data-theme='paper'] {
+  color-scheme: light;
+  --bg: #f2ead7;
+  --surface: #fbf6ea;
+  --ink: #1a1916;
+  --dim: #554f42;
+  --line: #1a1916;
+  --accent: #1d5a3a;
+  --accent-ink: #fbf6ea;
+  --ok: #17703a;
+  --warn: #7a4f00;
+  --bad: #a8231b;
+  --info: #1b57a0;
+  --shadow-c: #1a1916;
+}
+
+/* 3. Midnight - deep navy, electric cyan */
+[data-theme='midnight'] {
+  color-scheme: dark;
+  --bg: #0a1128;
+  --surface: #111c40;
+  --ink: #eaf0ff;
+  --dim: #a3b3de;
+  --line: #b8c7f4;
+  --accent: #22d3ee;
+  --accent-ink: #04122b;
+  --ok: #3ddc9a;
+  --warn: #ffc53d;
+  --bad: #ff8080;
+  --info: #86a8ff;
+  --shadow-c: #22d3ee;
+}
+
+/* 4. Sunset - cream & black, bold burnt orange */
+[data-theme='sunset'] {
+  color-scheme: light;
+  --bg: #ffefd6;
+  --surface: #fff8ea;
+  --ink: #141414;
+  --dim: #58504a;
+  --line: #141414;
+  --accent: #c2330a;
+  --accent-ink: #fff8ea;
+  --ok: #17703a;
+  --warn: #7a4f00;
+  --bad: #a8231b;
+  --info: #1b57a0;
+  --shadow-c: #141414;
+}
+
+/* 5. Terminal - near-black, phosphor green, mono-forward */
+[data-theme='terminal'] {
+  color-scheme: dark;
+  --bg: #060a06;
+  --surface: #0c130c;
+  --ink: #9cffa8;
+  --dim: #6fcb7d;
+  --line: #3fd95c;
+  --accent: #39ff6a;
+  --accent-ink: #031004;
+  --ok: #5cff86;
+  --warn: #ffd84d;
+  --bad: #ff7a7a;
+  --info: #5ccbff;
+  --shadow-c: #1c8f33;
+}
+
+/* 6. High Contrast - pure black/white, yellow accent */
+[data-theme='high-contrast'] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #000000;
+  --ink: #ffffff;
+  --dim: #e6e6e6;
+  --line: #ffffff;
+  --accent: #ffe600;
+  --accent-ink: #000000;
+  --ok: #4dff88;
+  --warn: #ffb300;
+  --bad: #ff7070;
+  --info: #66ccff;
+  --shadow-c: #ffe600;
+  --bw: 3px;
+}
+
+/* ---------- HEADING FONTS (each has tuning so wide/condensed faces fit) ---------- */
+[data-hfont='space-grotesk'] { --font-heading: 'Space Grotesk Variable', system-ui, sans-serif; --h-weight: 700; --h-ls: -0.03em; --h-lh: 1.02; --h-scale: 1;    --h-case: none; }
+[data-hfont='syne']          { --font-heading: 'Syne Variable', system-ui, sans-serif;          --h-weight: 800; --h-ls: -0.02em; --h-lh: 1.05; --h-scale: 0.9;  --h-case: none; }
+[data-hfont='anton']         { --font-heading: 'Anton', Impact, 'Arial Narrow', sans-serif;      --h-weight: 400; --h-ls: 0.01em;  --h-lh: 1;    --h-scale: 1.12; --h-case: uppercase; }
+[data-hfont='bricolage']     { --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif; --h-weight: 800; --h-ls: -0.035em; --h-lh: 1; --h-scale: 1.02; --h-case: none; }
+[data-hfont='unbounded']     { --font-heading: 'Unbounded Variable', system-ui, sans-serif;     --h-weight: 800; --h-ls: -0.04em; --h-lh: 1.1;  --h-scale: 0.7;  --h-case: none; }
+[data-hfont='archivo']       { --font-heading: 'Archivo Variable', system-ui, sans-serif;        --h-weight: 800; --h-ls: -0.025em; --h-lh: 1.03; --h-scale: 1;   --h-case: none; }
+
+/* ---------- BODY + MONO FONTS ---------- */
+[data-bfont='instrument-sans'] { --font-body: 'Instrument Sans Variable', system-ui, sans-serif; }
+[data-bfont='inter']           { --font-body: 'Inter Variable', system-ui, sans-serif; }
+[data-bfont='dm-sans']         { --font-body: 'DM Sans Variable', system-ui, sans-serif; }
+[data-bfont='source-serif']    { --font-body: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif; }
+
+[data-mfont='jetbrains-mono'] { --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+[data-mfont='space-mono']     { --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+
+/* ---------- DENSITY + TEXT SIZE ---------- */
+[data-density='compact'] { --d: 0.78; }
+:root[data-scale='90']  { font-size: 90%; }
+:root[data-scale='100'] { font-size: 100%; }
+:root[data-scale='115'] { font-size: 115%; }
+:root[data-scale='130'] { font-size: 130%; }
+
+/* ---------- LEGACY ALIASES (old variable names -> new tokens, so nothing breaks) ---------- */
+:root {
+  --color-primary: var(--accent);
+  --color-secondary: var(--accent);
+  --color-bg: var(--bg);
+  --color-dark: var(--ink);
+  --color-text: var(--ink);
+  --color-text-secondary: var(--dim);
+  --color-text-muted: var(--dim);
+  --color-surface: var(--surface);
+  --color-border: var(--line);
+  --color-input-bg: var(--surface);
+  --color-success: var(--ok);
+  --color-warning: var(--warn);
+  --color-danger: var(--bad);
+  --radius-md: var(--r);
+  --shadow-card: var(--shadow);
 }

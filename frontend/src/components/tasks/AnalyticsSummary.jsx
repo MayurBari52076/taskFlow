@@ -10,34 +10,70 @@ import {
   Legend,
 } from 'chart.js';
 import { analyticsService } from '../../services/analyticsService.js';
+import { useTheme } from '../../context/ThemeContext.jsx';
+import SkeletonList from '../ui/Skeleton.jsx';
 
 ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
+// tone -> CSS variable (see .stat-num[data-tone] in dashboard.css)
 const STAT_CARDS = [
-  { key: 'total', label: 'Total Tasks', color: '#6366f1' },
-  { key: 'completed', label: 'Completed', color: '#10b981' },
-  { key: 'active', label: 'Active', color: '#f59e0b' },
-  { key: 'pending', label: 'Pending', color: '#94a3b8' },
-  { key: 'teamTasks', label: 'Team Tasks', color: '#8b5cf6' },
-  { key: 'completionRate', label: 'Completion Rate', color: '#10b981', suffix: '%' },
+  { key: 'total', label: 'Total Tasks', tone: 'accent' },
+  { key: 'completed', label: 'Completed', tone: 'ok' },
+  { key: 'active', label: 'Active', tone: 'warn' },
+  { key: 'pending', label: 'Pending', tone: 'info' },
+  { key: 'teamTasks', label: 'Team Tasks', tone: 'accent' },
+  { key: 'completionRate', label: 'Completion Rate', tone: 'ok', suffix: '%' },
 ];
+
+// Canvas can't use var(); read the resolved token values from <html> at render time.
+// ThemeContext writes the new theme to the DOM synchronously, so these are always current.
+function readChartTheme() {
+  const s = getComputedStyle(document.documentElement);
+  const g = (name) => s.getPropertyValue(name).trim();
+  return {
+    ink: g('--ink'), dim: g('--dim'), line: g('--line'), surface: g('--surface'),
+    ok: g('--ok'), warn: g('--warn'), bad: g('--bad'), info: g('--info'),
+    font: g('--font-mono'),
+  };
+}
 
 export default function AnalyticsSummary() {
   const [data, setData] = useState(null);
+  // Subscribing to the theme context makes the charts re-render (and re-read tokens) on change.
+  const { theme, mono, reduceMotion } = useTheme();
 
   useEffect(() => {
     analyticsService.getSummary().then(setData);
   }, []);
 
-  if (!data) return <p style={{ color: '#94a3b8' }}>Loading analytics...</p>;
+  if (!data) return <SkeletonList label="Loading analytics..." rows={2} />;
+
+  const c = readChartTheme();
+  const font = { family: c.font, size: 12, weight: '700' };
+
+  const tooltip = {
+    titleFont: font,
+    bodyFont: font,
+    backgroundColor: c.surface,
+    titleColor: c.ink,
+    bodyColor: c.ink,
+    borderColor: c.line,
+    borderWidth: 2,
+    cornerRadius: 0,
+    padding: 10,
+    displayColors: true,
+  };
+  const legendLabels = { color: c.ink, font, boxWidth: 14, boxHeight: 14, padding: 14, useBorderRadius: false };
+  const animation = reduceMotion ? false : { duration: 350 };
 
   const pieData = {
     labels: ['Pending', 'Active', 'Completed'],
     datasets: [
       {
         data: [data.byStatus.pending, data.byStatus.active, data.byStatus.completed],
-        backgroundColor: ['#94a3b8', '#f59e0b', '#10b981'],
-        borderWidth: 0,
+        backgroundColor: [c.info, c.warn, c.ok],
+        borderColor: c.line,
+        borderWidth: 3,
       },
     ],
   };
@@ -48,60 +84,56 @@ export default function AnalyticsSummary() {
       {
         label: 'Tasks by priority',
         data: [data.byPriority.low, data.byPriority.medium, data.byPriority.high],
-        backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
-        borderRadius: 6,
+        backgroundColor: [c.ok, c.warn, c.bad],
+        borderColor: c.line,
+        borderWidth: 3,
+        borderRadius: 0,
       },
     ],
   };
 
   return (
-    <div>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
-          gap: '0.75rem',
-          marginBottom: '1.5rem',
-        }}
-      >
+    <div data-chart-theme={`${theme}-${mono}`}>
+      <div className="stat-grid">
         {STAT_CARDS.map((card) => (
-          <div
-            key={card.key}
-            style={{
-              background: '#fff',
-              borderRadius: 'var(--radius-md)',
-              boxShadow: 'var(--shadow-card)',
-              padding: '0.9rem',
-              textAlign: 'center',
-            }}
-          >
-            <div style={{ fontSize: '1.4rem', fontWeight: 700, color: card.color }}>
+          <div key={card.key} className="stat-card">
+            <div className="stat-num" data-tone={card.tone}>
               {data[card.key]}
               {card.suffix || ''}
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: 2 }}>{card.label}</div>
+            <div className="stat-label">{card.label}</div>
           </div>
         ))}
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '1rem',
-        }}
-      >
-        <div style={{ background: '#fff', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-card)', padding: '1rem' }}>
-          <h4 style={{ fontSize: '0.85rem', marginBottom: '0.75rem', color: '#64748b' }}>Tasks by Status</h4>
-          <Pie data={pieData} options={{ plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }} />
+      <div className="chart-grid">
+        <div className="chart-card">
+          <h4 className="chart-title">Tasks by Status</h4>
+          <Pie
+            role="img"
+            aria-label="Pie chart of tasks by status"
+            data={pieData}
+            options={{ animation, plugins: { tooltip, legend: { position: 'bottom', labels: legendLabels } } }}
+          />
         </div>
-        <div style={{ background: '#fff', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-card)', padding: '1rem' }}>
-          <h4 style={{ fontSize: '0.85rem', marginBottom: '0.75rem', color: '#64748b' }}>Tasks by Priority</h4>
+        <div className="chart-card">
+          <h4 className="chart-title">Tasks by Priority</h4>
           <Bar
+            role="img"
+            aria-label="Bar chart of tasks by priority"
             data={barData}
             options={{
-              plugins: { legend: { display: false } },
-              scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+              animation,
+              plugins: { tooltip, legend: { display: false } },
+              scales: {
+                x: { ticks: { color: c.ink, font }, grid: { display: false }, border: { color: c.line, width: 3 } },
+                y: {
+                  beginAtZero: true,
+                  ticks: { stepSize: 1, color: c.ink, font },
+                  grid: { color: c.dim, lineWidth: 1 },
+                  border: { color: c.line, width: 3 },
+                },
+              },
             }}
           />
         </div>

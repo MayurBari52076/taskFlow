@@ -3,7 +3,7 @@ function renderWithMentions(text) {
   const parts = text.split(/(@[a-zA-Z0-9_]+)/g);
   return parts.map((part, i) =>
     part.startsWith('@') ? (
-      <span key={i} style={{ color: 'var(--color-primary)', fontWeight: 600 }}>
+      <span key={i} className="mention">
         {part}
       </span>
     ) : (

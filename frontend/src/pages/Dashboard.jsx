@@ -1,16 +1,21 @@
 import { FiSmile } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext.jsx';
 import AnalyticsSummary from '../components/tasks/AnalyticsSummary.jsx';
+import '../styles/dashboard.css';
 
 export default function Dashboard() {
   const { user } = useAuth();
 
   return (
-    <div className="container" style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
-      <h1 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        Welcome, {user?.name} <FiSmile color="var(--color-warning)" />
-      </h1>
-      <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1.5rem' }}>{user?.email}</p>
+    <div className="dash-page">
+      <header className="page-head">
+        <div>
+          <h1 className="dash-title">
+            Welcome, {user?.name} <FiSmile className="dash-title__icon" aria-hidden="true" />
+          </h1>
+          <p className="eyebrow dash-email">{user?.email}</p>
+        </div>
+      </header>
 
       <AnalyticsSummary />
     </div>

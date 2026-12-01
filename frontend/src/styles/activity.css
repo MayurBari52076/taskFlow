@@ -1,0 +1,19 @@
+/* =====================================================================
+   ACTIVITY: vertical thick-line timeline with square nodes + mono times.
+   ===================================================================== */
+.timeline { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding-left: var(--sp-6); }
+.timeline::before { content: ''; position: absolute; left: 0.55rem; top: 0; bottom: 0; border-left: var(--bw-lg) solid var(--line); }
+
+.tl-item { position: relative; }
+.tl-node { position: absolute; left: calc(-1 * var(--sp-6) + 0.1rem); top: 1.3rem; width: 1.05rem; height: 1.05rem; background: var(--accent); border: var(--bw) solid var(--line); }
+
+.tl-card { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--surface); border: var(--bw) solid var(--line); box-shadow: var(--shadow); }
+.tl-avatar { width: 2.2rem; height: 2.2rem; }
+.tl-text { flex: 1; min-width: 0; font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.tl-link { color: var(--accent); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.tl-time { flex-shrink: 0; font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+
+@media (max-width: 560px) {
+  .tl-card { flex-wrap: wrap; }
+  .tl-time { width: 100%; }
+}

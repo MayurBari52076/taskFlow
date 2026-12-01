@@ -1,11 +1,8 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { FiAlertTriangle } from 'react-icons/fi';
 import ProgressBar from './ProgressBar.jsx';
-
-const PRIORITY_COLORS = {
-  low: '#10b981',
-  medium: '#f59e0b',
-  high: '#ef4444',
-};
 
 const STATUS_LABELS = {
   pending: 'Pending',
@@ -14,76 +11,49 @@ const STATUS_LABELS = {
 };
 
 export default function TaskCard({ task }) {
+  // presentation only: flag a past due date on unfinished tasks
+  const [now] = useState(() => Date.now());
+  const overdue = !!task.dueDate && task.status !== 'completed' && new Date(task.dueDate).getTime() < now;
+
   return (
-    <Link
-      to={`/tasks/${task._id}`}
-      style={{
-        display: 'block',
-        background: '#fff',
-        borderRadius: 'var(--radius-md)',
-        boxShadow: 'var(--shadow-card)',
-        padding: '1.1rem 1.25rem',
-        marginBottom: '0.9rem',
-      }}
-    >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <h3 style={{ fontSize: '1rem', color: 'var(--color-dark)' }}>{task.title}</h3>
-        <span
-          style={{
-            fontSize: '0.7rem',
-            fontWeight: 600,
-            color: '#fff',
-            background: PRIORITY_COLORS[task.priority] || '#94a3b8',
-            padding: '0.2rem 0.55rem',
-            borderRadius: 12,
-            textTransform: 'uppercase',
-            whiteSpace: 'nowrap',
-            marginLeft: '0.75rem',
-          }}
-        >
-          {task.priority}
-        </span>
-      </div>
-
-      {task.description && (
-        <p style={{ fontSize: '0.85rem', color: '#64748b', margin: '0.4rem 0 0.75rem' }}>
-          {task.description.length > 100 ? `${task.description.slice(0, 100)}...` : task.description}
-        </p>
-      )}
-
-      <ProgressBar progress={task.progress} />
-
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          marginTop: '0.75rem',
-          fontSize: '0.75rem',
-          color: '#94a3b8',
-        }}
-      >
-        <span>{STATUS_LABELS[task.status]}</span>
-        {task.dueDate && <span>Due {new Date(task.dueDate).toLocaleDateString()}</span>}
-      </div>
-
-      {task.tags?.length > 0 && (
-        <div style={{ marginTop: '0.5rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-          {task.tags.map((tag) => (
-            <span
-              key={tag}
-              style={{
-                fontSize: '0.7rem',
-                background: '#eef2ff',
-                color: 'var(--color-primary)',
-                padding: '0.15rem 0.5rem',
-                borderRadius: 10,
-              }}
-            >
-              #{tag}
-            </span>
-          ))}
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+      <Link to={`/tasks/${task._id}`} className="task-card" data-status={task.status}>
+        <div className="task-card__top">
+          <h3>{task.title}</h3>
+          <span className="tag" data-priority={task.priority}>
+            {task.priority}
+          </span>
         </div>
-      )}
-    </Link>
+
+        {task.description && (
+          <p className="task-card__desc">
+            {task.description.length > 100 ? `${task.description.slice(0, 100)}...` : task.description}
+          </p>
+        )}
+
+        <ProgressBar progress={task.progress} />
+
+        <div className="task-card__meta">
+          <span className="tag" data-status={task.status}>{STATUS_LABELS[task.status]}</span>
+          {task.dueDate && (
+            <span className={`task-card__due ${overdue ? 'is-overdue' : ''}`}>
+              {overdue && <FiAlertTriangle size={14} aria-hidden="true" />}
+              Due {new Date(task.dueDate).toLocaleDateString()}
+              {overdue && <span className="sr-only"> (overdue)</span>}
+            </span>
+          )}
+        </div>
+
+        {task.tags?.length > 0 && (
+          <div className="task-card__tags">
+            {task.tags.map((tag) => (
+              <span key={tag} className="tag-chip">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </Link>
+    </motion.div>
   );
 }

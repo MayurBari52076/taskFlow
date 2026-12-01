@@ -12,12 +12,6 @@ const TYPE_ICONS = {
   zip: FaFileArchive,
 };
 
-const TYPE_COLORS = {
-  pdf: '#ef4444', docx: '#2563eb', ppt: '#ea580c', pptx: '#ea580c', xlsx: '#16a34a',
-  cpp: '#6366f1', java: '#6366f1', js: '#6366f1', py: '#6366f1', html: '#6366f1', css: '#6366f1',
-  zip: '#a16207',
-};
-
 function formatSize(bytes) {
   if (!bytes) return '';
   if (bytes < 1024) return `${bytes} B`;
@@ -36,10 +30,12 @@ export default function FileCard({ file, canDelete, onDelete }) {
         {isImage ? (
           <img className="file-thumb" src={file.fileUrl} alt={file.fileName} onClick={() => setZoomed(true)} />
         ) : (
-          <div className="file-icon">
-            <TypeIcon size={18} style={{ color: TYPE_COLORS[file.fileType] || '#64748b' }} />
+          <div className="file-icon" data-ftype={file.fileType}>
+            <TypeIcon size={18} aria-hidden="true" />
           </div>
         )}
+
+        <span className="tag file-type">{file.fileType}</span>
 
         <div className="file-meta">
           <div className="file-name">{file.fileName}</div>
@@ -49,11 +45,11 @@ export default function FileCard({ file, canDelete, onDelete }) {
         </div>
 
         <div className="file-actions">
-          <a href={file.fileUrl} target="_blank" rel="noopener noreferrer" download={file.fileName}>
+          <a href={file.fileUrl} target="_blank" rel="noopener noreferrer" download={file.fileName} className="btn btn-sm">
             Download
           </a>
           {canDelete && (
-            <button className="delete" onClick={() => onDelete(file._id)}>
+            <button className="btn btn-sm btn-danger delete" onClick={() => onDelete(file._id)}>
               Delete
             </button>
           )}
