@@ -36,7 +36,7 @@ async function recalculateTaskProgress(taskId, actorUserId) {
     notifyTaskRoom(io, task._id, 'taskCompleted', { taskId: task._id, taskTitle: task.title });
     notifyTaskMembers(io, task, 'notification', {
       type: 'taskCompleted',
-      message: `"${task.title}" was completed 🎉`,
+      message: `"${task.title}" was completed`,
       taskId: task._id,
     });
     if (actorUserId) {
