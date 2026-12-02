@@ -2,19 +2,23 @@
    APP SHELL: navigation rail (desktop) / drawer (mobile), toasts.
    ===================================================================== */
 .mark {
-  display: inline-grid;
-  place-items: center;
+  position: relative;
+  display: inline-block;
   width: 2rem;
   height: 2rem;
   flex-shrink: 0;
   background: var(--accent);
   color: var(--accent-ink);
-  border: var(--bw) solid var(--line);
-  font-family: var(--font-mono);
-  font-weight: 800;
-  font-size: 0.8rem;
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 0; /* hides the "TF" text; the letters are drawn by ::after below */
+  clip-path: polygon(0 0, 78.125% 0, 100% 21.875%, 100% 100%, 0 100%);
+}
+.mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 17h24v11h-7v28H15V28H8z M36 17h22v11H47v6h10v10H47v12H36z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 17h24v11h-7v28H15V28H8z M36 17h22v11H47v6h10v10H47v12H36z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 .sq-avatar {
